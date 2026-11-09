@@ -763,8 +763,8 @@ app.get('/', (req, res) => {
                         <div class="space-y-6">
                             <div>
                                 <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Enter Code</label>
-                                <div class="flex shadow-sm rounded-xl overflow-hidden border border-slate-200">
-                                    <select id="finderPrefix" class="px-4 py-3.5 bg-slate-50 border-r border-slate-200 text-slate-900 font-bold font-mono text-sm outline-none cursor-pointer">
+                                <div class="flex flex-col sm:flex-row shadow-sm rounded-xl overflow-hidden border border-slate-200">
+                                    <select id="finderPrefix" class="w-full sm:w-auto px-4 py-3.5 bg-slate-50 border-b sm:border-b-0 sm:border-r border-slate-200 text-slate-900 font-bold font-mono text-sm outline-none cursor-pointer">
                                         <option value="BLVDB-" selected>BLVDB- (Birthday Treat)</option>
                                         <option value="BLVDC-">BLVDC- (Cash Gift)</option>
                                         <option value="BLVD-">BLVD- (Member ID)</option>
@@ -1528,9 +1528,10 @@ app.get('/', (req, res) => {
                                     <span>Write on card:</span>
                                     <span class="font-bold text-slate-800">Valid Until: \${c.expiry}</span>
                                 </div>
+                                \${payload.isCharity ? \`
                                 <div class="text-[10px] text-red-600 font-bold text-center mt-1">
                                     * Food only. Excludes alcoholic beverages.
-                                </div>
+                                </div>\` : ''}
                             </div>\`).join('');
                         
                         generatorStatus.innerHTML = \`
@@ -1801,7 +1802,7 @@ app.post('/api/generate-voucher', async (req, res) => {
         });
 
         await sheets.spreadsheets.values.append({
-            spreadsheetId: CONFIG.SPREADSHEET_ID, range: `${CONFIG.VOUCHERS_SHEET}!A:N`,
+            spreadsheetId: CONFIG.SPREADSHEET_ID, range: `${CONFIG.VOUCHERS_SHEET}!A:A`,
             valueInputOption: 'USER_ENTERED', requestBody: { values: transactionalLogEntries }
         });
 
@@ -1822,7 +1823,7 @@ app.post('/api/generate-voucher', async (req, res) => {
                         <div style="background-color: #fef2f2; border: 1px solid #fca5a5; border-radius: 6px; padding: 8px; display: inline-block; width: 80%;">
                             <span style="font-size: 12px; color: #b91c1c; font-weight: bold; text-transform: uppercase;">Valid Until: ${stringExpiry}</span>
                         </div>
-                        <p style="font-size: 11px; color: #888888; margin: 10px 0 0 0; font-style: italic;">* Valid towards food and soft drinks. Excludes alcoholic beverages.</p>
+                        ${isCharity ? '<p style="font-size: 11px; color: #888888; margin: 10px 0 0 0; font-style: italic;">* Valid towards food and soft drinks. Excludes alcoholic beverages.</p>' : ''}
                     </div>`).join('');
 
                 await postman.sendMail({
@@ -2269,7 +2270,7 @@ app.post('/api/run-birthdays', async (req, res) => {
 
         if (newVoucherRows.length > 0) {
             await sheets.spreadsheets.values.append({
-                spreadsheetId: CONFIG.SPREADSHEET_ID, range: `${CONFIG.VOUCHERS_SHEET}!A:N`,
+                spreadsheetId: CONFIG.SPREADSHEET_ID, range: `${CONFIG.VOUCHERS_SHEET}!A:A`,
                 valueInputOption: 'USER_ENTERED', requestBody: { values: newVoucherRows }
             });
             const postman = nodemailer.createTransport({ service: 'gmail', auth: { user: CONFIG.EMAIL_USER, pass: CONFIG.EMAIL_PASS } });
