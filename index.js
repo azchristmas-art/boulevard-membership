@@ -1226,6 +1226,8 @@ app.get('/', (req, res) => {
                 let modalOverrideContext = '';
 
                 function toggleCharityVetting(isChecked) {
+                    const modal = document.getElementById("charityModal");
+                    if (modal) modal.classList.add("hidden");
                     if (!isChecked) {
                         resetCharityStatus();
                     } else {
@@ -1234,42 +1236,33 @@ app.get('/', (req, res) => {
                             amtInput.readOnly = false;
                             amtInput.classList.remove("bg-emerald-50", "text-emerald-900", "border-emerald-300");
                         }
-                        document.getElementById("amountLockNotice")?.classList.add("hidden");
-                    }
-                } else {
-                        resetCharityStatus();
+                        const lockNotice = document.getElementById("amountLockNotice");
+                        if (lockNotice) lockNotice.classList.add("hidden");
+                        const badge = document.getElementById("charityApprovedBadge");
+                        if (badge) badge.classList.remove("hidden");
                     }
                 }
 
                 function resetCharityStatus() {
-                    document.getElementById('genCharity').checked = false;
-                    document.getElementById('reAssessBtn').classList.add('hidden');
-                    document.getElementById('charityApprovedBadge').classList.add('hidden');
-                    document.getElementById('amountLockNotice').classList.add('hidden');
-                    const amtInput = document.getElementById('genAmount');
-                    amtInput.readOnly = false;
-                    amtInput.classList.remove('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+                    const genCharity = document.getElementById("genCharity");
+                    if (genCharity) genCharity.checked = false;
+                    const reAssessBtn = document.getElementById("reAssessBtn");
+                    if (reAssessBtn) reAssessBtn.classList.add("hidden");
+                    const badge = document.getElementById("charityApprovedBadge");
+                    if (badge) badge.classList.add("hidden");
+                    const lockNotice = document.getElementById("amountLockNotice");
+                    if (lockNotice) lockNotice.classList.add("hidden");
+                    const amtInput = document.getElementById("genAmount");
+                    if (amtInput) {
+                        amtInput.readOnly = false;
+                        amtInput.classList.remove("bg-emerald-50", "text-emerald-900", "border-emerald-300");
+                    }
                     modalTargetAmount = 0;
                 }
 
                 function openCharityModal() {
-                    const modal = document.getElementById('charityModal');
-                    modal.classList.remove('hidden');
-
-                    const isAdmin = activeSessionUser && activeSessionUser.toLowerCase().includes('admin');
-                    const badge = document.getElementById('modalRoleBadge');
-                    const quickOverride = document.getElementById('modalAdminQuickOverride');
-                    if (isAdmin) {
-                        badge.textContent = 'ADMIN';
-                        badge.className = 'text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-800';
-                        quickOverride.classList.remove('hidden');
-                    } else {
-                        badge.textContent = 'SERVER';
-                        badge.className = 'text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-600';
-                        quickOverride.classList.add('hidden');
-                    }
-
-                    resetModalUI();
+                    const modal = document.getElementById("charityModal");
+                    if (modal) modal.classList.add("hidden");
                 }
 
                 function closeCharityModal(approved = false) {
