@@ -1226,9 +1226,17 @@ app.get('/', (req, res) => {
                 let modalOverrideContext = '';
 
                 function toggleCharityVetting(isChecked) {
-                    if (isChecked) {
-                        openCharityModal();
+                    if (!isChecked) {
+                        resetCharityStatus();
                     } else {
+                        const amtInput = document.getElementById("genAmount");
+                        if (amtInput) {
+                            amtInput.readOnly = false;
+                            amtInput.classList.remove("bg-emerald-50", "text-emerald-900", "border-emerald-300");
+                        }
+                        document.getElementById("amountLockNotice")?.classList.add("hidden");
+                    }
+                } else {
                         resetCharityStatus();
                     }
                 }
@@ -1422,7 +1430,7 @@ app.get('/', (req, res) => {
                 function applyApprovedCharityVoucher() {
                     const amtInput = document.getElementById('genAmount');
                     amtInput.value = modalTargetAmount;
-                    amtInput.readOnly = true;
+                    amtInput.readOnly = false;
                     amtInput.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
 
                     amtInput.dispatchEvent(new Event('input'));
