@@ -1806,13 +1806,15 @@ app.get('/', (req, res) => {
                         const sx = Math.floor((vw - cropW) / 2);
                         const sy = Math.floor((vh - cropH) / 2);
 
+                        const maxW = 800;
+                        const scale = cropW > maxW ? (maxW / cropW) : 1;
                         const canvas = document.createElement('canvas');
-                        canvas.width = cropW;
-                        canvas.height = cropH;
+                        canvas.width = Math.round(cropW * scale);
+                        canvas.height = Math.round(cropH * scale);
                         const ctx = canvas.getContext('2d');
-                        ctx.drawImage(video, sx, sy, cropW, cropH, 0, 0, cropW, cropH);
+                        ctx.drawImage(video, sx, sy, cropW, cropH, 0, 0, canvas.width, canvas.height);
 
-                        const imageBase64 = canvas.toDataURL('image/jpeg', 0.92);
+                        const imageBase64 = canvas.toDataURL('image/jpeg', 0.75);
                         const res = await fetch('/api/scan-vision', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
