@@ -951,7 +951,7 @@ app.get('/', (req, res) => {
                 </div>
             </div>
 
-            <div id="charityModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-3 md:p-6 hidden" style="display:none!important;">
+            <div id="charityModal" style="display:none!important" class="fixed inset-0 bg-slate-950/70 backdrop-blur-md z-50 flex items-center justify-center p-3 md:p-6 hidden" style="display:none!important;">
                 <div class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-7 shadow-2xl border border-slate-200 relative max-h-[92vh] flex flex-col justify-between overflow-y-auto">
                     
                     <!-- MODAL HEADER -->
