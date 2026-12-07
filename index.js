@@ -1815,6 +1815,7 @@ app.get('/', (req, res) => {
                         ctx.drawImage(video, sx, sy, cropW, cropH, 0, 0, canvas.width, canvas.height);
 
                         const imageBase64 = canvas.toDataURL('image/jpeg', 0.75);
+                        if (previewEl) previewEl.innerHTML = '<img src="' + imageBase64 + '" class="max-h-28 mx-auto rounded border border-white/40 shadow" />';
                         const res = await fetch('/api/scan-vision', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
@@ -2889,7 +2890,7 @@ app.post('/api/scan-vision', async (req, res) => {
                 { inlineData: { mimeType: 'image/jpeg', data: cleanBase64 } },
                 'Read the Boulevard voucher or membership code in this image. Valid prefixes are BLVD-, BLVDB-, BLVDC-, BLVDCH- followed by 4 to 12 uppercase letters/digits, OR just the standalone 6-character code without a prefix. Note: our system never uses I, O, Q, or U. Return ONLY JSON: {"found": true/false, "prefix": "BLVDC-" or "", "code": "SUFFIX"}. Set found=false if no code is visible.'
             ],
-            config: { responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } }
+            config: { responseMimeType: 'application/json' }
         });
 
         const parsed = JSON.parse(response.text || '{}');
