@@ -2884,6 +2884,7 @@ app.post('/api/scan-vision', async (req, res) => {
         const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, apiVersion: 'v1beta' });
         const cleanBase64 = imageBase64.replace(/^data:image\/[a-z]+;base64,/, '');
 
+        const t0 = Date.now();
         const response = await ai.models.generateContent({
             model: 'gemini-3.5-flash',
             contents: [
@@ -2893,6 +2894,7 @@ app.post('/api/scan-vision', async (req, res) => {
             config: { responseMimeType: 'application/json' }
         });
 
+        console.log('⏱️ Gemini vision took:', ((Date.now() - t0) / 1000).toFixed(2) + 's');
         const parsed = JSON.parse(response.text || '{}');
         if (parsed.found && parsed.code) {
             const cleanSuffix = String(parsed.code).toUpperCase().replace(/[^A-Z0-9]/g, '');
